@@ -1,12 +1,12 @@
-schema_version: "3.0"
+schema_version: '3.0'
 
 recordings:
-  input: .
-  glob: "*.mp3"
+  input: /Users/you/Recordings
+  glob: '*.mp3'
   recursive: false
   limit: null
   timezone: America/New_York
-  filename_time_format: krakenrelay_%Y-%m-%d_%H%M
+  filename_time_format: Mumble-%Y-%m-%d-%H-%M-%S
   filename_time_regex: null
   dst_fold: 0
 
@@ -18,9 +18,9 @@ output:
 
 journal:
   skip: false
-  file: null
-  unit: krakenrelay.service
-  patterns: ./configs/kraken_patterns.example.json
+  file: /Users/you/krakenrelay.log
+  unit: null
+  patterns: ./configs/kraken_patterns.json
   pre_roll_seconds: 5.0
   post_roll_seconds: 5.0
   outside_mode: include
@@ -31,7 +31,13 @@ journal:
   alignment_min_confidence: HIGH
 
 detectors:
-  enabled: [silero, webrtc]
+  enabled:
+    - silero
+    - webrtc
+    - pyannote
+    - ten
+    - rnnoise
+
   python:
     silero: ./.venv-silero/bin/python
     webrtc: ./.venv-webrtc/bin/python
@@ -39,6 +45,7 @@ detectors:
     nemo: ./.venv-nemo/bin/python
     ten: ./.venv-ten/bin/python
     rnnoise: ./.venv-rnnoise/bin/python
+
   settings:
     silero:
       onnx: true
@@ -47,16 +54,19 @@ detectors:
       min_silence_duration_ms: 300
       speech_pad_ms: 50
       emit_confidence: true
+
     webrtc:
       aggressiveness: 2
       frame_ms: 20
       min_speech_duration_ms: 100
       min_silence_duration_ms: 300
       speech_pad_ms: 50
+
     pyannote:
       model: pyannote/voice-activity-detection
       device: auto
       allow_legacy_checkpoint_loading: true
+
     nemo:
       model: vad_multilingual_frame_marblenet
       device: auto
@@ -67,6 +77,7 @@ detectors:
       pad_offset: 0.2
       min_duration_on: 0.2
       min_duration_off: 0.3
+
     ten:
       hop_size: 256
       onset: 0.5
@@ -75,6 +86,7 @@ detectors:
       min_duration_off: 0.2
       pad_onset: 0.03
       pad_offset: 0.05
+
     rnnoise:
       onset: 0.5
       offset: 0.4
@@ -84,12 +96,17 @@ detectors:
       pad_offset: 0.05
 
 transcription:
-  enabled: false
+  enabled: true
   python: ./.venv-whisper/bin/python
   model: turbo
   language: en
   device: auto
-  candidate_detectors: [webrtc, silero, ten, rnnoise, pyannote]
+  candidate_detectors:
+    - webrtc
+    - silero
+    - ten
+    - rnnoise
+    - pyannote
   region_padding_seconds: 0.75
   merge_gap_seconds: 0.75
   max_region_seconds: 28.0
@@ -116,4 +133,4 @@ review:
   ambiguous_ending_spread_ms: 300
 
 run:
-  allow_partial: true
+  allow_partial: truer
