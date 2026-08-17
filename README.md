@@ -1,4 +1,4 @@
-# Kraken Relay VAD Runner
+# KrakenRelay VAD Workbench
 
 This program compares speech/activity detectors on long MP3 files, aligns their 
 results with KrakenRelay logs, generates preliminary labels, and cuts short 
