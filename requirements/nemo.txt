@@ -1,0 +1,3 @@
+-r core.txt
+nemo_toolkit[asr]>=2.2,<4
+

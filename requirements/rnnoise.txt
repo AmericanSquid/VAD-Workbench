@@ -1,0 +1,3 @@
+-r core.txt
+pyrnnoise==0.4.3
+av>=15,<16

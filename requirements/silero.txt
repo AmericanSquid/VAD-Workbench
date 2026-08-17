@@ -1,0 +1,4 @@
+-r core.txt
+silero-vad>=6.0,<7
+onnxruntime>=1.18
+

@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.0",
+  "description": "Kraken Relay patterns derived from kraken-fixed.log. Exact lifecycle wording is preferred to avoid classifying startup/configuration messages as live radio events.",
+  "patterns": [
+    {
+      "name": "kraken_squelch_open",
+      "event_type": "SQUELCH_OPEN",
+      "regex": "(?i)\\bSquelch opened\\s*-\\s*Starting Tx\\.?\\s*$",
+      "baseline_action": "open"
+    },
+    {
+      "name": "kraken_ptt_key",
+      "event_type": "PTT_KEY",
+      "regex": "(?i)\\bStarting transmission\\.?\\s*$"
+    },
+    {
+      "name": "kraken_tail_expired",
+      "event_type": "TAIL_HANG",
+      "regex": "(?i)\\bSilence persists beyond tail time\\.\\s*Stopping transmission\\.\\s*$",
+      "baseline_action": "close"
+    },
+    {
+      "name": "kraken_transmission_fadeout",
+      "event_type": "TRANSMISSION_FADE_OUT",
+      "regex": "(?i)\\bTransmission stopped with fade-out\\.?\\s*$"
+    },
+    {
+      "name": "kraken_transmitter_unkey",
+      "event_type": "PTT_UNKEY",
+      "regex": "(?i)\\bTransmitter unkeyed\\.\\s*$",
+      "baseline_action": "close"
+    },
+    {
+      "name": "kraken_forced_cleanup_unkey",
+      "event_type": "PTT_FORCED_UNKEY",
+      "regex": "(?i)\\[Cleanup Step A\\]\\s*PTT unkeyed \\(forced cleanup\\)\\.\\s*$",
+      "baseline_action": "close"
+    },
+    {
+      "name": "kraken_cleanup_state",
+      "event_type": "CONTROLLER_CLEANUP_STATE",
+      "regex": "(?i)\\bController state before cleanup:\\s*running=(?P<running>True|False)\\s+transmitting=(?P<transmitting>True|False)\\s+skip_courtesy_tone=(?P<skip_courtesy_tone>True|False)\\s+shutdown_failed=(?P<shutdown_failed>True|False)\\s*$"
+    },
+    {
+      "name": "kraken_audio_thread_started",
+      "event_type": "AUDIO_THREAD_STARTED",
+      "regex": "(?i)\\[Repeater\\]\\s*Audio thread started\\.\\s*$"
+    },
+    {
+      "name": "kraken_audio_thread_stopping",
+      "event_type": "AUDIO_THREAD_STOPPING",
+      "regex": "(?i)\\[Repeater\\]\\s*Audio thread stopping \\(requested\\)\\s*$"
+    },
+    {
+      "name": "kraken_audio_thread_exited",
+      "event_type": "AUDIO_THREAD_EXITED",
+      "regex": "(?i)\\[Repeater\\]\\s*Audio thread exited\\.\\s*$"
+    },
+    {
+      "name": "kraken_audio_watchdog_started",
+      "event_type": "AUDIO_HEALTH_WATCHDOG_STARTED",
+      "regex": "(?i)\\[AudioHealth\\]\\s*Watchdog started:\\s*stale_timeout=(?P<stale_timeout_seconds>[0-9.]+)s\\s+interval=(?P<interval_seconds>[0-9.]+)s\\s*$"
+    },
+    {
+      "name": "kraken_audio_watchdog_stopping",
+      "event_type": "AUDIO_HEALTH_WATCHDOG_STOPPING",
+      "regex": "(?i)\\[AudioHealth\\]\\s*Stopping watchdog thread\\s*$"
+    },
+    {
+      "name": "kraken_audio_watchdog_stopped",
+      "event_type": "AUDIO_HEALTH_WATCHDOG_STOPPED",
+      "regex": "(?i)\\[AudioHealth\\]\\s*Watchdog stopped\\s*$"
+    }
+  ]
+}

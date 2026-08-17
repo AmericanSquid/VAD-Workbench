@@ -1,0 +1,2 @@
+-r core.txt
+git+https://github.com/TEN-framework/ten-vad.git@22a3bcd4509d0faaa8eef4881e8af5f39c178950

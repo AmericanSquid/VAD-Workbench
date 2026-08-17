@@ -1,0 +1,2 @@
+-r core.txt
+openai-whisper==20250625

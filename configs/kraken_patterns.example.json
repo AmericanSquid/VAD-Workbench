@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0",
+  "description": "Edit these regular expressions to match the messages emitted by your Kraken Relay build.",
+  "patterns": [
+    {
+      "name": "squelch_open",
+      "event_type": "SQUELCH_OPEN",
+      "regex": "(?i)\\b(squelch|audio[ _-]?(threshold|gate)|rx[ _-]?audio)\\b.*\\b(open(?:ed)?|active|above|crossed)\\b",
+      "baseline_action": "open"
+    },
+    {
+      "name": "squelch_close",
+      "event_type": "SQUELCH_CLOSE",
+      "regex": "(?i)\\b(squelch|audio[ _-]?(threshold|gate)|rx[ _-]?audio)\\b.*\\b(close(?:d)?|inactive|below|dropped)\\b",
+      "baseline_action": "close"
+    },
+    {
+      "name": "ptt_unkey",
+      "event_type": "PTT_UNKEY",
+      "regex": "(?i)\\b(ptt|transmitter|tx)\\b.*\\b(unkey(?:ed)?|dekey(?:ed)?|off|released)\\b",
+      "baseline_action": "close"
+    },
+    {
+      "name": "ptt_key",
+      "event_type": "PTT_KEY",
+      "regex": "(?i)\\b(ptt|transmitter|tx)\\b.*\\b(key(?:ed)?|on|asserted)\\b",
+      "baseline_action": "open"
+    },
+    {
+      "name": "kraken_tail_stop",
+      "event_type": "TAIL_HANG",
+      "regex": "(?i)\\bsilence persists beyond tail time\\b.*\\bstopping transmission\\b",
+      "baseline_action": "close"
+    },
+    {
+      "name": "tail_or_hang",
+      "event_type": "TAIL_HANG",
+      "regex": "(?i)\\b(tail|hang)[ _-]?(timer|time)?\\b"
+    },
+    {
+      "name": "timeout_tot",
+      "event_type": "TIMEOUT_TOT",
+      "regex": "(?i)\\b(tot|time[ _-]?out|timeout)[ _-]?(timer|event|expired|warning)?\\b"
+    },
+    {
+      "name": "anti_kerchunk",
+      "event_type": "ANTI_KERCHUNK",
+      "regex": "(?i)\\banti[ _-]?kerchunk|kerchunk\\b"
+    },
+    {
+      "name": "audio_state_transition",
+      "event_type": "AUDIO_STATE_TRANSITION",
+      "regex": "(?i)\\baudio[ _-]?(state|transition|level)\\b"
+    }
+  ]
+}

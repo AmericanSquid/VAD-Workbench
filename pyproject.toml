@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kraken-relay-vad"
+version = "3.0.0"
+description = "Chunked multi-VAD comparison and pseudo-labeling for Kraken Relay recordings"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.24,<3",
+  "PyYAML>=6,<7",
+  "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+silero = [
+  "silero-vad>=6.0,<7",
+  "onnxruntime>=1.18",
+]
+webrtc = [
+  "webrtcvad-wheels>=2.0.14",
+]
+pyannote = [
+  "torch==2.8.0",
+  "torchaudio==2.8.0",
+  "huggingface-hub>=0.24,<1",
+  "pyannote.audio==3.3.2",
+]
+nemo = [
+  "nemo_toolkit[asr]>=2.2,<4",
+]
+ten = [
+  "ten_vad @ git+https://github.com/TEN-framework/ten-vad.git@22a3bcd4509d0faaa8eef4881e8af5f39c178950",
+]
+rnnoise = [
+  "pyrnnoise==0.4.3",
+  # audiolab 0.5.1 imports an API removed in PyAV 16+.
+  "av>=15,<16",
+]
+whisper = [
+  "openai-whisper==20250625",
+]
+test = [
+  "pytest>=8,<9",
+]
+tui-win = [
+  "windows-curses>=2.4; platform_system == 'Windows'",
+]
+
+[project.scripts]
+kraken-vad = "kraken_vad.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["kraken_vad*"]
+
+[tool.setuptools.package-data]
+kraken_vad = ["default_patterns.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

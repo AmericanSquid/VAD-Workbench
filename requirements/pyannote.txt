@@ -1,0 +1,5 @@
+-r core.txt
+torch==2.8.0
+torchaudio==2.8.0
+huggingface-hub>=0.24,<1
+pyannote.audio==3.3.2

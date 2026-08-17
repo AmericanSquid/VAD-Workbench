@@ -1,0 +1,3 @@
+-r core.txt
+webrtcvad-wheels>=2.0.14
+

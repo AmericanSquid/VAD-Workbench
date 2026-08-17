@@ -1,0 +1,33 @@
+{
+  "silero": {
+    "onnx": true,
+    "threshold": 0.5,
+    "min_speech_duration_ms": 100,
+    "min_silence_duration_ms": 150,
+    "speech_pad_ms": 30,
+    "emit_confidence": true
+  },
+  "webrtc": {
+    "aggressiveness": 2,
+    "frame_ms": 20,
+    "min_speech_duration_ms": 100,
+    "min_silence_duration_ms": 200,
+    "speech_pad_ms": 30
+  },
+  "pyannote": {
+    "model": "pyannote/voice-activity-detection",
+    "device": "auto"
+  },
+  "nemo": {
+    "model": "vad_multilingual_frame_marblenet",
+    "device": "auto",
+    "frame_seconds": 0.02,
+    "onset": 0.3,
+    "offset": 0.3,
+    "pad_onset": 0.2,
+    "pad_offset": 0.2,
+    "min_duration_on": 0.2,
+    "min_duration_off": 0.2
+  }
+}
+
